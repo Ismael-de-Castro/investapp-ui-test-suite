@@ -9,9 +9,18 @@ class YieldSimulatorPage(BasePage):
     def __init__(self, page: Page):
         super().__init__(page)
 
-        # TODO: Adicionar os seletores reais do simulador:
-        # - Campo ou slider de projeção (1 a 60 meses)
-        # - Grid de meses
-        # - Tabela discriminada por tipo de ativo
+        self.months_input: Locator = page.get_by_test_id("input-sim-months")
+        self.calculate_button: Locator = page.get_by_test_id("btn-calc-monthly")
+        self.monthly_projection_table: Locator = page.get_by_test_id("table-monthly-projection")
 
-    # TODO: Criar os métodos de interação e consulta do simulador.
+    def set_months(self, months: int):
+        self.months_input.fill(str(months))
+
+    def calculate_projection(self):
+        self.calculate_button.click()
+
+    def get_monthly_rows(self) -> Locator:
+        return self.monthly_projection_table.locator("tbody tr")
+
+    def get_monthly_row_count(self) -> int:
+        return self.get_monthly_rows().count()
