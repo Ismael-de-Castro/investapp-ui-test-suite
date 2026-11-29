@@ -44,3 +44,19 @@ def test_calcular_projecao_de_60_meses(
     yield_simulator_page.calculate_projection()
 
     expect(yield_simulator_page.get_monthly_rows()).to_have_count(60)
+
+
+def test_visualizar_tipos_de_ativos_na_tabela(
+    logged_page: Page,
+    navbar: NavbarComponent,
+    yield_simulator_page: YieldSimulatorPage,
+):
+    """US03: valida as colunas dos tipos de ativos."""
+    navbar.navegar_para_simulador()
+
+    yield_simulator_page.set_months(12)
+    yield_simulator_page.calculate_projection()
+
+    expect(yield_simulator_page.get_monthly_headers()).to_contain_text(
+        ["Mês", "Poupança", "CDB"]
+    )

@@ -24,3 +24,6 @@ class YieldSimulatorPage(BasePage):
 
     def get_monthly_row_count(self) -> int:
         return self.get_monthly_rows().count()
+
+    def get_monthly_headers(self) -> Locator:
+        return self.monthly_projection_table.locator("thead th")
