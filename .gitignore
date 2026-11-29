@@ -9,3 +9,4 @@ videos/
 screenshots/
 .venv/
 reports/
+log_pytest.txt

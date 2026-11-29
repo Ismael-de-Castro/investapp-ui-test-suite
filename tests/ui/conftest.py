@@ -31,14 +31,17 @@ def login_modal(page: Page) -> LoginModalPage:
 def portfolio_page(page: Page) -> PortfolioPage:
     return PortfolioPage(page)
 
+
 @pytest.fixture
 def asset_manager_page(page: Page) -> AssetManagerPage:
     return AssetManagerPage(page)
 
+
 @pytest.fixture
 def yield_simulator_page(page: Page) -> YieldSimulatorPage:
     return YieldSimulatorPage(page)
-    
+
+
 @pytest.fixture
 def logged_page(page: Page, base_url: str, navbar: NavbarComponent, login_modal: LoginModalPage) -> Page:
     """
