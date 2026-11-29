@@ -12,7 +12,10 @@ def test_visualizar_tabela_de_projecao(
     """US03: o simulador exibe a tabela de projeção mês a mês."""
     navbar.navegar_para_simulador()
 
-    expect(yield_simulator_page.monthly_projection_table).to_be_visible()
+    yield_simulator_page.set_months(12)
+    yield_simulator_page.calculate_projection()
+
+    expect(yield_simulator_page.monthly_projection_table).to_be_visible(timeout=10000)
 
 
 def test_calcular_projecao_de_12_meses(
